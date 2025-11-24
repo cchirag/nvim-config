@@ -1,7 +1,7 @@
 return {
   -- Ensure LSPs and tools are installed
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     opts = {
       ensure_installed = {
         -- Go
@@ -81,22 +81,23 @@ return {
       },
       servers = {
         -- Go
-        gopls = {
-          root_dir = require("lspconfig.util").root_pattern("go.work", "go.mod", ".git"),
-          settings = {
-            gopls = {
-              analyses = {
-                unusedparams = true,
-                shadow = true,
-              },
-              staticcheck = false,
-              gofumpt = false,
-              usePlaceholders = true,
-              completeUnimported = true,
-              directoryFilters = { "-bazel-bin", "-bazel-out", "-node_modules" },
-            },
-          },
-        },
+        -- gopls = {
+        --   filetypes = { "go", "gomod", "gowork", "gotmpl" },
+        --   root_dir = require("lspconfig.util").root_pattern("go.work", "go.mod", ".git"),
+        --   settings = {
+        --     gopls = {
+        --       analyses = {
+        --         unusedparams = true,
+        --         shadow = true,
+        --       },
+        --       staticcheck = false,
+        --       gofumpt = false,
+        --       usePlaceholders = true,
+        --       completeUnimported = true,
+        --       directoryFilters = { "-bazel-bin", "-bazel-out", "-node_modules" },
+        --     },
+        --   },
+        -- },
 
         -- TypeScript / JS
         tsserver = {},
@@ -139,16 +140,7 @@ return {
         },
 
         -- Zig
-        zls = {
-          settings = {
-            zls = {
-              zig_exe_path = "/opt/homebrew/opt/zigup/bin/zig",
-              enable_inlay_hints = true,
-              enable_snippets = true,
-              warn_style = true,
-            },
-          },
-        },
+        zls = {},
       },
     },
   },
